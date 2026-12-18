@@ -1,0 +1,6 @@
+{
+    "amazonQ.allowFeatureDevelopmentToRunCodeAndTests": {
+        "allowFeatureDevelopmentToRunCodeAndTests": true
+    },
+    "typescript.autoClosingTags": false
+}

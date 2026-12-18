@@ -1,0 +1,58 @@
+name: Deploy to AWS Elastic Beanstalk
+
+on:
+  push:
+    branches:
+      - main
+      - production
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Build TypeScript
+        run: npm run build
+        working-directory: backend
+
+      - name: Generate deployment package
+        run: |
+          cd backend
+          zip -r ../deploy.zip . \
+            -x '*.git*' \
+            -x 'node_modules/*' \
+            -x 'src/*' \
+            -x 'scripts/*' \
+            -x '.env' \
+            -x '*.log'
+
+      - name: Deploy to EB
+        uses: einaregilsson/beanstalk-deploy@v22
+        with:
+          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          application_name: elixir-erp-backend
+          environment_name: production-env
+          version_label: ${{ github.sha }}
+          region: ap-south-1
+          deployment_package: deploy.zip
+
+      - name: Verify deployment
+        run: |
+          sleep 30
+          curl -f ${{ secrets.BACKEND_URL }}/api/health || exit 1

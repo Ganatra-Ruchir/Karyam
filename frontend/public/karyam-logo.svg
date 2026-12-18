@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none" role="img" aria-label="Karyam">
+  <defs>
+    <linearGradient id="karyamBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="karyamShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="10" y="10" width="180" height="180" rx="42" fill="url(#karyamBg)"/>
+  <rect x="10" y="10" width="180" height="180" rx="42" fill="url(#karyamShine)"/>
+
+  <g stroke="#ffffff" stroke-width="22" stroke-linecap="round" fill="none">
+    <path d="M 68 58 L 68 142"/>
+    <path d="M 68 100 L 138 58"/>
+    <path d="M 68 100 L 138 142"/>
+  </g>
+
+  <circle cx="150" cy="142" r="9" fill="#ffffff" fill-opacity="0.92"/>
+</svg>
