@@ -66,6 +66,10 @@ export default function MyPerformanceOverview() {
     return () => { cancelled = true; };
   }, [user?._id]);
 
+  if (loading || !scorecard || loadFailed) {
+    return <Card><CardHeader><CardTitle className="flex items-center gap-2 text-base"><TrendingUp className="h-5 w-5 text-primary" />My Performance Overview</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">{loading ? "Loading scorecard…" : "No verified performance metrics available yet."}</CardContent></Card>;
+  }
+
   // `resolveScore` supplies the baseline wherever the server sent nothing, so a
   // person with no activity reads 100% — a clean record — rather than a dash.
   const metrics = [

@@ -78,6 +78,13 @@ export async function GET(req: NextRequest, context: Context) {
   try {
     if (action === 'initial-setup') return response({ success: true, isInitialSetup: false });
     if (action === 'password-policy') return response({ level: 'high', minLength: 12, description: 'Use at least 12 characters, uppercase and lowercase letters, a number and a symbol.', allowPasswordReset: false });
+    if (action === 'users') {
+      const current = await authenticate(req);
+      if (!current || current.role !== 'root' || current.mustChangePassword) return failure('Unauthorized', 403);
+      const sql = db();
+      const rows = await sql`SELECT id,username,email,name,role,status,created_at,updated_at,must_change_password FROM karyam_users ORDER BY created_at`;
+      return response({success:true,users:rows.map(row=>({...user(row as UserRow),roles:[]}))});
+    }
     if (action === 'me' || action === 'check') {
       const current = await authenticate(req);
       return current ? response({ success: true, user: current }) : failure('Unauthorized', 401);
