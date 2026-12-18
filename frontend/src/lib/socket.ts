@@ -27,7 +27,7 @@ const DEBOUNCE_DELAY = 300;
 
 // Initialize socket with optimizations
 export const initializeSocket = (token?: string): Socket | null => {
-  if (!API_URL) {
+  if (!API_URL || process.env.NEXT_PUBLIC_KARYAM_AUTH_ONLY === "true") {
     return null;
   }
 
