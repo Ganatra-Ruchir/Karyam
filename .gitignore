@@ -1,0 +1,32 @@
+# Root-level ignores (per-app ignores live in backend/ and frontend/).
+
+# Env files (real values must never be committed; only .env.example).
+.env
+.env.*
+!.env.example
+
+# Packaged deployment artifacts.
+*.zip
+
+# Build / lint output dumps.
+build_output.txt
+lint_output.txt
+diff_output.txt
+
+# IDE / scratch.
+.azure-staging/
+.kiro/
+scratch/
+tmp/
+docx_extracted/
+.DS_Store
+*.tsbuildinfo
+
+# Logs.
+logs/
+*.log
+
+# Dependencies (defense-in-depth; real ignore lives in subprojects).
+node_modules/
+
+.vercel
